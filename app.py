@@ -82,6 +82,8 @@ def init_db():
     con.commit()
     con.close()
 
+init_db()
+
 
 def get_db():
     if "db" not in g:
@@ -247,5 +249,4 @@ def question3():
 
 
 if __name__ == "__main__":
-    init_db()
     app.run()
