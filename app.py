@@ -34,7 +34,12 @@ request = flask.request
 url_for = flask.url_for
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_FILE = os.path.join(BASE_DIR, "bincom.db")
+# DB_FILE = os.path.join(BASE_DIR, "bincom.db")
+# Vercel's filesystem is read-only except /tmp
+if os.environ.get("VERCEL"):
+    DB_FILE = "/tmp/bincom.db"
+else:
+    DB_FILE = os.path.join(BASE_DIR, "bincom.db")
 SQL_DUMP = os.path.join(BASE_DIR, "bincom_test.sql")
 
 app = Flask(__name__)
